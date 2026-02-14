@@ -1,0 +1,171 @@
+body {
+    margin: 0;
+    font-family: 'Sriracha', cursive; /* ฟอนต์ข้อความทั่วไป */
+    background: #ffebf0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* หน้าเว็บ */
+#page1, #page2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 1s ease;
+}
+
+#page2 {
+    opacity: 0;
+    pointer-events: none;
+    background: #ffe0e9;
+}
+
+/* หัวข้อใหญ่ */
+h1 {
+    font-family: 'Pacifico', cursive; /* ฟอนต์หัวข้อหวาน */
+    color: #d6006c;
+    text-align: center;
+    margin: 20px;
+    font-size: 1rem; /* ปรับขนาดหัวข้อใหญ่ */
+}
+
+/* ---------------------------
+   ซองจดหมายหน้าแรก
+--------------------------- */
+#envelope {
+    display: flex;
+    flex-direction: column; /* จัดให้รูปอยู่บน ปุ่มอยู่ล่าง */
+    align-items: center;    /* จัดให้อยู่กึ่งกลางแนวนอน */
+    justify-content: center;
+}
+#envelope-img {
+    width: 250px;       /* ปรับตัวเลขนี้ตามความชอบเลยครับ */
+    height: auto;        /* ให้ความสูงปรับตามสัดส่วนรูปอัตโนมัติ */
+    display: block;      /* ช่วยเรื่องการจัดวาง */
+    margin: 0 auto 20px; /* จัดกึ่งกลางและเว้นระยะห่างจากปุ่มด้านล่าง 20px */
+    cursor: pointer;
+}
+
+/* ---------------------------
+   ปุ่ม
+--------------------------- */
+button {
+    padding: 12px 24px;
+    font-size: 10px; /* ขนาดปุ่มใหญ่ขึ้นให้สมดุลกับฟอนต์ */
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    background: #ff80aa;
+    color: white;
+    transition: transform 0.2s;
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* ---------------------------
+   รูปคู่หน้า 2
+--------------------------- */
+#page2 img {
+    width: 60%;
+    max-width: 300px;
+    min-width: 200px;
+    height: auto;
+    border-radius: 15px; 
+    box-shadow: 0 0 20px rgba(255,0,100,0.3);
+    margin-top: 20px;
+}
+
+/* ---------------------------
+   ข้อความซ่อน
+--------------------------- */
+#hiddenMessage {
+    font-family: 'Sriracha', cursive !important; 
+    color: #d6006c;
+    font-size: 1.0rem;
+    line-height: 1.6;
+    margin: 20px 10%;
+    text-align: center;
+    min-height: 100px; /* จองพื้นที่ไว้ไม่ให้หน้าจอกระตุกตอนพิมพ์ */
+}
+
+/* ---------------------------
+   เอฟเฟคหัวใจลอย
+--------------------------- */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 5s linear infinite;
+    color: #ff4da6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 1;}
+    100% { transform: translateY(-50px) translateX(50px) rotate(360deg); opacity: 0;}
+}
+
+/* ---------------------------
+   เอฟเฟคฟองสบู่
+--------------------------- */
+.bubble {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    animation: rise 6s linear infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(0.5); opacity: 1;}
+    100% { transform: translateY(-100vh) scale(1); opacity: 0;}
+}
+
+/* ---------------------------
+   ปรับสำหรับมือถือ
+--------------------------- */
+@media screen and (max-width: 500px) {
+    h1 {
+        font-size: 2rem;
+    }
+    #envelope {
+        width: 70%;
+    }
+    #page2 img {
+        width: 90%;
+    }
+    #hiddenMessage {
+        font-size: 0.95rem;
+        margin: 15px 5%;
+    }
+    button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+}
+/* เอฟเฟกต์กล่องของขวัญสั่น */
+#envelope-img {
+    animation: shake 2s infinite; /* ให้สั่นตลอดเวลา */
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50% { transform: rotate(-5deg); }
+    20%, 40%, 60% { transform: rotate(5deg); }
+    70%, 80%, 90% { transform: rotate(0deg); }
+}
+
+/* เมื่อเอาเมาส์ไปวางให้หยุดสั่นและขยายขึ้นเล็กน้อย */
+#envelope-img:hover {
+    animation-play-state: paused;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
